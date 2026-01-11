@@ -1,0 +1,22 @@
+name: QRoleSystem
+main: org.qiuhua.qrolesystem.Main
+version: 1.0.0
+api-version: 1.13
+softdepend:
+  - AttributeSystem
+  - ItemSpace
+  - AttributePlus
+  - AstraXHero
+depend:
+  - MythicMobs
+  - PlaceholderAPI
+  - Vault
+  - ArcartX
+commands:
+  QRoleSystem:
+    description: "主指令"
+    usage: /<command>
+    aliases: [ rs ]
+libraries:
+  - com.google.code.gson:gson:2.10.1
+  - com.zaxxer:HikariCP:4.0.3

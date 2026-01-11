@@ -1,0 +1,144 @@
+Debug: false
+
+#状态描述替换 可在对应位置将其替换成中文
+StatePlaceholder:
+  notUnlocked: "未解锁"
+  unlocked: "已解锁"
+  activate: "上场"
+  rest: "下场"
+  death: "死亡"
+  alive: "存活"
+
+#属性的设置
+Attribute:
+  #使用的属性插件 AttributeSystem  AttributePlus  AstraXHero
+  type: "AttributeSystem"
+  #生命值的属性key
+  baseHealthKey: "生命值"
+  #玩家的基础血量 无角色时的默认血量 也是角色的初始血量
+  baseHealth: 10.0
+
+#角色系统设置
+RoleSystem:
+  #允许上场的最大数
+  MaxPerson: 2
+  #两个角色的切换间隔
+  SwitchInterval: 100
+  #是否使用按键切换 如果使用的话 那需要注册按键组 id为  切换角色1
+  # 这样将切换到第一个角色 改变后面的数字即可切换到对应角色
+  buttonSwitch: true
+  #是否启用自带的hud功能
+  hudEnable: true
+
+#模块 全息内容
+# 开启后将会注册一个ax的全息文字技能给mm
+# 留空的话则不显示
+# health在玩家生命值恢复的时候显示
+# buffStar在玩家/实体buff开始的时候显示
+# buffStar在玩家/实体buff结束的时候显示
+Hologram:
+  #是否启用
+  enable: true
+  health: "&f{text}"
+  buffStar: "&f{text}"
+  buffEnd: "&f{text}"
+
+#模块 拉弓接管 这里只支持1.20.1
+# 开启后将无需使用箭也可拉弓
+DrawBow:
+  #是否启用
+  enable: true
+  #是否需要手持武器才能触发
+  useArms: true
+  #自定义拉弓蓄力最大值
+  maxForce: 10.0
+
+#模块 技能释放
+SkillRelease:
+  #关掉后 仅关闭玩家主动释放技能 其他部分的技能不受影响
+  enable: true
+  #是否需要手持武器才能触发
+  useArms: true
+
+#槽位映射
+EquipSlotMapping:
+  enable: true
+  #是否移除lore
+  removeLore: true
+  #填充的物品 配置过的原版槽位id将会填充这个物品
+  fillItem:
+    name: "&f此格子无法操作"
+    material: "GLASS_PANE"
+    model: #这里是填ax的模型地址 对应nbt添加模型那一块
+    lore:
+  #key是你角色装备界面的槽位id    value是映射到原版的槽位id
+  slot:
+    QRoleSystemMainHand: 0
+    QRoleSystemOther_0: 1
+
+#模块 ItemSpace兼容
+ItemSpace:
+  #是否启用
+  enable: false
+  #需要这个权限才扣除仓库物品 否则扣除背包的
+  permissions: QRoleSystem.ItemSpace
+  #检查的仓库 留空则在全部仓库查询
+  spaceId: "普通仓库"
+
+
+#模块 套装功能
+Suit:
+  #是否启用 套装属性 不管有没有启用都会统计套装 相关占位符也能正常使用
+  #启用的话 可以在suit文件内添加套装属性效果
+  enable: true
+
+
+
+#属性列表 处理一些地方需要统计角色+物品的属性信息
+#用于显示查看的角色属性情况 而不是玩家当前自身属性
+AttributeParser:
+  name:
+    - "生命值"
+    - "生命值加成"
+    - "移动速度"
+    - "击退抗性"
+    - "防御力"
+    - "防御力加成"
+    - "冷却缩减"
+    - "暴击几率"
+    - "暴击伤害"
+    - "法术暴击几率"
+    - "法术暴击伤害"
+    - "魔法值"
+
+
+
+
+Message:
+  roleNotUnlocked: "角色未解锁"
+  roleUse: "角色已登场"
+  roleQuit: "角色已离场"
+  roleQuitLast: "无法离场最后一个角色"
+  roleUseMax: "登场列表已满"
+  roleEquip: "此物品无法装备到该槽位"
+  skillUpLevel: "技能升级成功"
+  skillUpLevelFail-Level: "技能升级失败 | 所需技能等级不足"
+  skillUpLevelFail-Role: "技能升级失败 | 所需角色等级不足"
+  skillUpLevelFail-Points: "技能升级失败 | 所需技能点不足"
+  skillUpLevelFail-Condition: "技能升级失败 | 所需条件不足"
+  skillUpLevelFail-Item: "技能升级失败 | 所需物品不足"
+  skillUpLevelFail-Money: "技能升级失败 | 所需经济不足"
+  skillReduceLevel: "技能降级成功"
+  skillReduceLevelFail: "技能降级失败 | 有前置所需的技能依赖"
+
+
+#数据库
+Database:
+  type: sqlite   #sqlite或者mysql   mysql才需要配置下面的部分
+  dataBaseName: RoleSystem   #数据库名称
+  username: root  #账户名称
+  password: root  #密码
+  port: 3306  #端口
+  ip: 127.0.0.1  #ip
+  autoSave: 15 #自动保存间隔 分钟
+  loadDelay: 40 #加载延迟tick

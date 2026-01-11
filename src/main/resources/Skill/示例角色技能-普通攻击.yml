@@ -1,0 +1,102 @@
+Packet:
+  x: 147
+  y: 297
+  类型: "技能"
+  info:
+    - "示例角色技能-技能1"
+    - ""
+    - "需要角色等级 {roleLevel}"
+    - ""
+    - "需要其他技能等级"
+    - "{skillLevel}"
+    - ""
+    - "需要物品"
+    - "{items}"
+    - ""
+    - "需要经济 {money}"
+#初始冷却时间 单位秒 如果是0则初始不冷却
+Cooldown: "0"
+#基础等级
+Level:
+  #基础等级
+  base: 0
+  # 关键等级设置
+  # 只需对关键等级进行修改, 处于非关键等级时将自动读取上一个关键等级的信息
+  key:
+    1:
+      #需要满足的角色等级
+      roleLevel: 50
+      #需要满足其他技能等级列表 技能名称::等级  如果等级为0 那就代表不能学习这个技能
+      skillLevel:
+        - "技能1::10"
+      #条件 升级需要的条件 必须使用KetherFactory扩展才行 否则默认都是返回true
+      condition:
+      #升级需要的技能点
+      skillPoints: 1
+      #消耗的物品列表
+      items:
+        - "物品1::10"
+      #消耗的钱
+      money: 100
+#消耗机制条
+ConsumeCustomBar:
+  #机制条的id
+  customBarId: "魔法值"
+  #消耗 带+号和不带+号是增加  如果增加后超出上限 那就无法释放技能
+  #带-号是扣除 如果不够扣就无法释放技能
+  value: "-{消耗魔法值}"
+#技能的配置部分 是mm技能
+Skill:
+  #主要机制 cooldowns  finally mechanics三个的配置方式一致
+  # condition action deny均可不填或者删掉
+  # condition为空的情况下 默认执行action
+  mechanics:
+    - condition:
+        - Crouching
+      action:
+        - m{m="技能执行成功"} @self
+      deny:
+        - m{m="技能执行失败"} @self
+
+  #技能处于冷却时
+  cooldowns:
+    - action:
+        - m{m="技能正在冷却"} @self
+  #技能冷却好时
+  finally:
+    - action:
+        - m{m="技能冷却完成"} @self
+Attributes:
+  伤害:
+    base: 10.0
+    per-level: 2.0
+  冷却:
+    base: 15.0
+    per-level: -0.5
+    max: 15.0
+    min: 10.0
+  消耗魔法值:
+    base: 5
+    per-level: -0.1
+    max: 20.0
+    min: 1.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,21 @@
+ui:
+  isHud: "false"
+  hide: []
+  transfer: "false"
+  itemSize: "45/self['自适应背景'].height*Screen.getHeight()"
+  through: "false"
+  escClose: "true"
+  closeDied: "true"
+  show: "true"
+  jei: "false"
+  match:
+  blur:
+    enable: "true"
+  action:
+  packetHandler:
+    RoleSystemRoleInfoPacket: |-
+      Message.chat(packet)
+    RoleSystemOpenPacket: |-
+      Message.chat(packet)
+
+controls:

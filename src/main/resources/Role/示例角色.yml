@@ -1,0 +1,188 @@
+#文件夹名字即为角色名称
+Packet:
+  自定义参数1: "666666"
+  info:
+    - "当前等级{level}/{levelMax}"
+
+    - "角色是否是测试模式 {testModel}"
+    - "当前生命值 {health}/{healthMax}"
+    - "是否使用中 {useState}"
+    - "是否已死亡 {healthState}"
+    - "剩余技能点 {skillPoints}"
+    - "点击切换使用状态"
+
+#是否隐藏该角色 隐藏的角色只有op可见
+Hide: true
+#测试模式 也可以是试用角色 开启后 该角色的数据不会进行存储
+#也无法修改这个角色的任何信息
+TestModel: false
+#初始技能点数 升级用的
+SkillPoints: 0
+#等级机制
+Level:
+  #基础等级
+  base: 1
+  #经验来源追踪 是用于获取指定来源的经验 例如mm技能那边给予的经验就有这个经验组id  如果你填写了mm 下方也有mm 那才能给这个角色加经验
+  # 原版经验为exp
+  trace:
+    - "exp"
+    - "mm"
+  # 关键等级设置
+  # 只需对关键等级进行修改, 处于非关键等级时将自动读取下一个关键等级的信息
+  key:
+    10:
+      exp: 30
+      #条件 升级需要的条件 必须使用KetherFactory扩展才行 否则默认都是返回true
+      condition:
+      #动作如果没有装KetherFactory那将是执行指令的格式  {role} 会被解析成当前角色
+      action:
+        - title '角色等级提升!'
+        - command inline "QRoleSystem skillPoints {{ sender }} 1 {role}" as console
+    25:
+      exp: 50
+      condition:
+      action:
+        - title '角色等级提升!'
+
+
+Equip:
+  #主手栏位 ax的额外槽位id  QRoleSystemMainHand
+  mainHand:
+    #ke条件 默认返回true
+    condition:
+    #物品条件内容 满足其中一个即可
+    itemCondition:
+      - "&f武器类型: 单手剑"
+    #条件类型 默认有lore和name
+    conditionType: "lore"
+    #角色这个槽位的默认装备 暂时只支持ni物品库获取物品 不支持自定义构建
+    defaultItem:
+
+  #副手栏位 ax的额外槽位id  QRoleSystemOffHand
+  offHand:
+    condition:
+    itemCondition:
+      - "&f武器类型: 单手剑"
+    conditionType: "lore"
+    defaultItem:
+
+  #其他饰品栏位 ax的额外槽位id  QRoleSystemOther_0 结尾的数字代表他是第几个栏位信息
+  other:
+    0: #必须是数字
+      condition:
+      itemCondition:
+        - "&f饰品类型: 项链"
+      conditionType: "lore"
+      defaultItem:
+    1:
+      condition:
+      itemCondition:
+        - "&f饰品类型: 戒指"
+      conditionType: "lore"
+      defaultItem:
+    2:
+      condition: check papi *%player_level% >= *5
+      itemCondition:
+        - "&f饰品类型: 手镯"
+      conditionType: "lore"
+      defaultItem:
+
+#这个角色的技能列表
+Skills:
+  - 示例角色技能-普通攻击
+
+
+#触发器
+Triggers:
+  - type: "switch" #切换角色时
+    value: "before" #切换角色前   after切换角色后
+    skillType: #技能类型 mm 直接释放mm技能   role 释放角色技能   equip 装备技能
+    skill: #装备技能这里要填写对应的槽位id  例如QRoleSystemMainHand 那么他会释放这个槽位物品技能 其余都直接填技能名称
+  - type: "button" #ax按键触发时
+    value: "释放技能1" #按键id常规填ax注册按键id   填Right则是右键交互时触发  Left为左键 这两个是原版交互 无需ax介入
+    skillType: role
+    skill: 示例角色技能-普通攻击
+  - type: "drawbow" #启用弓箭蓄力接管才有效
+    value: "5" #蓄力进度 0则无视蓄力进度 只要射出就触发 否则只要满足这个进度就会触发
+    skillType: role
+    skill: 示例角色技能-普通攻击
+  - type: "task" #定时任务
+    value: "1" #任务的间隔
+    skillType:
+    skill:
+
+
+#自定义机制条
+CustomBar:
+  #机制条名称
+  魔法值:
+    #上限 可以使用角色属性占位符
+    valueMax: '{魔法值}'
+    #每秒恢复的数值 可以使用角色属性占位符 可以是负数  0的话将不处理这个机制
+    recover: "1"
+    #是否允许在后台恢复  也就是设置了出战 即使当前角色不是这个 也能恢复
+    backstage: true
+
+
+#角色升级的属性系统
+Attributes:
+  #属性key
+  生命值:
+    #自定义获取该属性的字符描述  如果不填或者没有这个参数 默认使用 属性key:属性值 的结果
+    #这里的用途就是给你百分比加成用的 例如"生命上限: {value}%"
+    string:
+    #属性的基础值
+    base: 15.0
+    #每级增加的值
+    per-level: 5.0
+    #最大值
+    max: 50.0
+    #最小值
+    min: 10.0
+  防御力:
+    base: 5.0
+    per-level: 0.7
+  魔法值:
+    base: 5.0
+    per-level: 0.7
+  生命值加成:
+    base: 5.0
+    per-level: 0.7
+  移动速度:
+    base: 5.0
+    per-level: 0.7
+  击退抗性:
+    base: 5.0
+    per-level: 0.7
+  防御力加成:
+    base: 5.0
+    per-level: 0.7
+  冷却缩减:
+    base: 5.0
+    per-level: 0.7
+  暴击几率:
+    base: 5.0
+    per-level: 0.7
+    string: "暴击几率: {value}%"
+  暴击伤害:
+    base: 5.0
+    per-level: 0.7
+  法术暴击几率:
+    base: 5.0
+    per-level: 0.7
+  法术暴击伤害:
+    base: 5.0
+    per-level: 0.7
+
+
+
+
+
+
+
+
+
+
+
+
+
